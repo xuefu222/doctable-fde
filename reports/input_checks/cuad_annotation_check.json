@@ -1,0 +1,397 @@
+[
+  {
+    "document_index": 71,
+    "paragraph_index": 0,
+    "id": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT__Parties",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 258,
+        "length": 10,
+        "exact_match": true
+      },
+      {
+        "start": 226,
+        "length": 10,
+        "exact_match": true
+      },
+      {
+        "start": 159,
+        "length": 21,
+        "exact_match": true
+      },
+      {
+        "start": 211,
+        "length": 7,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 71,
+    "paragraph_index": 0,
+    "id": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT__Agreement Date",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 115,
+        "length": 24,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 58,
+    "paragraph_index": 0,
+    "id": "BIOPURECORP_06_30_1999-EX-10.13-AGENCY AGREEMENT__Termination For Convenience",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 27636,
+        "length": 235,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 9,
+    "paragraph_index": 0,
+    "id": "CHERRYHILLMORTGAGEINVESTMENTCORP_09_26_2013-EX-10.1-Strategic Alliance Agreement__Document Name",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 1911,
+        "length": 28,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 2,
+    "paragraph_index": 0,
+    "id": "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement__Revenue/Profit Sharing",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 88296,
+        "length": 352,
+        "exact_match": true
+      },
+      {
+        "start": 87456,
+        "length": 636,
+        "exact_match": true
+      },
+      {
+        "start": 88654,
+        "length": 286,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 89,
+    "paragraph_index": 0,
+    "id": "EbixInc_20010515_10-Q_EX-10.3_4049767_EX-10.3_Co-Branding Agreement__Exclusivity",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 15569,
+        "length": 194,
+        "exact_match": true
+      },
+      {
+        "start": 14983,
+        "length": 341,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 66,
+    "paragraph_index": 0,
+    "id": "MusclepharmCorp_20170208_10-KA_EX-10.38_9893581_EX-10.38_Co-Branding Agreement__License Grant",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 12869,
+        "length": 970,
+        "exact_match": true
+      },
+      {
+        "start": 20785,
+        "length": 346,
+        "exact_match": true
+      },
+      {
+        "start": 18973,
+        "length": 649,
+        "exact_match": true
+      },
+      {
+        "start": 19698,
+        "length": 622,
+        "exact_match": true
+      },
+      {
+        "start": 14814,
+        "length": 112,
+        "exact_match": true
+      },
+      {
+        "start": 5859,
+        "length": 301,
+        "exact_match": true
+      },
+      {
+        "start": 17765,
+        "length": 1183,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 78,
+    "paragraph_index": 0,
+    "id": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT __Expiration Date",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 138749,
+        "length": 121,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 40,
+    "paragraph_index": 0,
+    "id": "VALENCETECHNOLOGYINC_02_14_2003-EX-10-JOINT VENTURE CONTRACT__Non-Compete",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 26901,
+        "length": 355,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 89,
+    "paragraph_index": 0,
+    "id": "EbixInc_20010515_10-Q_EX-10.3_4049767_EX-10.3_Co-Branding Agreement__Expiration Date",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 12868,
+        "length": 475,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 91,
+    "paragraph_index": 0,
+    "id": "GOOSEHEADINSURANCE,INC_04_02_2018-EX-10.6-Franchise Agreement__Minimum Commitment",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 38887,
+        "length": 72,
+        "exact_match": true
+      },
+      {
+        "start": 23908,
+        "length": 447,
+        "exact_match": true
+      },
+      {
+        "start": 67333,
+        "length": 735,
+        "exact_match": true
+      },
+      {
+        "start": 38655,
+        "length": 211,
+        "exact_match": true
+      },
+      {
+        "start": 68069,
+        "length": 402,
+        "exact_match": true
+      },
+      {
+        "start": 22534,
+        "length": 353,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 100,
+    "paragraph_index": 0,
+    "id": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement__Agreement Date",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 2487,
+        "length": 25,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 29,
+    "paragraph_index": 0,
+    "id": "MphaseTechnologiesInc_20030911_10-K_EX-10.15_1560667_EX-10.15_Co-Branding Agreement__Governing Law",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 5349,
+        "length": 125,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 58,
+    "paragraph_index": 0,
+    "id": "BIOPURECORP_06_30_1999-EX-10.13-AGENCY AGREEMENT__Effective Date",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 226,
+        "length": 14,
+        "exact_match": true
+      },
+      {
+        "start": 26477,
+        "length": 159,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 2,
+    "paragraph_index": 0,
+    "id": "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement__Non-Transferable License",
+    "expected_has_answer": true,
+    "spans": [
+      {
+        "start": 28986,
+        "length": 145,
+        "exact_match": true
+      },
+      {
+        "start": 108144,
+        "length": 386,
+        "exact_match": true
+      }
+    ]
+  },
+  {
+    "document_index": 69,
+    "paragraph_index": 0,
+    "id": "HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT__Joint Ip Ownership",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 78,
+    "paragraph_index": 0,
+    "id": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT __No-Solicit Of Customers",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 60,
+    "paragraph_index": 0,
+    "id": "SPIENERGYCO,LTD_07_10_2014-EX-10-Cooperation Agreement of 50MWp Photovoltaic Grid-connected Power Generation Project in Yangqiao of~1__License Grant",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 70,
+    "paragraph_index": 0,
+    "id": "WestPharmaceuticalServicesInc_20200116_8-K_EX-10.1_11947529_EX-10.1_Supply Agreement__No-Solicit Of Customers",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 52,
+    "paragraph_index": 0,
+    "id": "ScansourceInc_20190509_10-Q_EX-10.2_11661422_EX-10.2_Distributor Agreement__Warranty Duration",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 52,
+    "paragraph_index": 0,
+    "id": "ScansourceInc_20190509_10-Q_EX-10.2_11661422_EX-10.2_Distributor Agreement__Non-Transferable License",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 55,
+    "paragraph_index": 0,
+    "id": "GALERATHERAPEUTICS,INC_02_14_2020-EX-99.A-JOINT FILING AGREEMENT__Liquidated Damages",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 85,
+    "paragraph_index": 0,
+    "id": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement__Unlimited/All-You-Can-Eat-License",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 38,
+    "paragraph_index": 0,
+    "id": "ONEMAINHOLDINGS,INC_02_20_2020-EX-99.D-JOINT FILING AGREEMENT__Joint Ip Ownership",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 53,
+    "paragraph_index": 0,
+    "id": "SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise Agreement4__Cap On Liability",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 29,
+    "paragraph_index": 0,
+    "id": "MphaseTechnologiesInc_20030911_10-K_EX-10.15_1560667_EX-10.15_Co-Branding Agreement__Effective Date",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 25,
+    "paragraph_index": 0,
+    "id": "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT__Termination For Convenience",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 34,
+    "paragraph_index": 0,
+    "id": "RMRGROUPINC_01_22_2020-EX-99.1-JOINT FILING AGREEMENT__Unlimited/All-You-Can-Eat-License",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 97,
+    "paragraph_index": 0,
+    "id": "ALCOSTORESINC_12_14_2005-EX-10.26-AGENCY AGREEMENT__Most Favored Nation",
+    "expected_has_answer": false,
+    "spans": []
+  },
+  {
+    "document_index": 77,
+    "paragraph_index": 0,
+    "id": "HC2HOLDINGS,INC_05_14_2020-EX-10.1-COOPERATION AGREEMENT__Post-Termination Services",
+    "expected_has_answer": false,
+    "spans": []
+  }
+]

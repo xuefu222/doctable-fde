@@ -1,0 +1,7 @@
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.env
+data/raw
+data/enterprise_workspace

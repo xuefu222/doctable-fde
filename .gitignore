@@ -1,0 +1,8 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+data/raw/
+data/enterprise_workspace/
+reports/ablation-95-20261209/
+reports/*/fixtures/

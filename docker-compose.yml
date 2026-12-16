@@ -1,0 +1,19 @@
+services:
+  doctable-fde:
+    build: .
+    container_name: doctable-fde-app
+    ports:
+      - "8001:8001"
+    environment:
+      MAIN_BASE_URL: ${MAIN_BASE_URL:-}
+      MAIN_API_KEY: ${MAIN_API_KEY:-}
+      MAIN_MODEL: ${MAIN_MODEL:-qwen-plus}
+      USE_MCP_STDIO: ${USE_MCP_STDIO:-true}
+      WORKSPACE_DIR: /app/data/enterprise_workspace
+    volumes:
+      - doctable_workspace:/app/data/enterprise_workspace
+    read_only: false
+    restart: unless-stopped
+
+volumes:
+  doctable_workspace:

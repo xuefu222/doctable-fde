@@ -1,0 +1,26 @@
+{
+  "cases": 95,
+  "code_sha256": "98731fc0f4ca2fc1914efc4e626043af48523b439f108951bafd23d543132d69",
+  "ids_sha256": "7736c4bc0d743a0972684982a9991117f5f685400ec17b1abbdb41cbae3e971e",
+  "model": "qwen-plus",
+  "raw": {
+    "cuad_baseline.zip": {
+      "bytes": 18309308,
+      "members": [
+        "CUADv1.json",
+        "test.json",
+        "train_separate_questions.json"
+      ],
+      "sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+      "url": "https://raw.githubusercontent.com/The-Atticus-Project/cuad/main/data.zip"
+    },
+    "tatqa_dev.json": {
+      "bytes": 1637431,
+      "contexts": 278,
+      "questions": 1668,
+      "sha256": "8da095a819af6db3c14877c6df2d4d29960e41d1a63dd1fa853507bd2a616af5",
+      "url": "https://raw.githubusercontent.com/NExTplusplus/TAT-QA/master/dataset_raw/tatqa_dataset_dev.json"
+    }
+  },
+  "version": "v2-precondition-3state-gate"
+}

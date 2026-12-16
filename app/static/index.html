@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocTable-FDE · 权限感知的企业文档与表格合规核验工作台</title>
+  <style>
+    :root {
+      --bg: #0a0f1c;
+      --panel: #111827;
+      --panel-2: #1a2438;
+      --border: #26344f;
+      --text: #e5edf8;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --blue: #3b82f6;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --code-bg: #080d18;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 15px;
+    }
+    .brand h1 { margin: 0; font-size: 16px; }
+    .brand p { margin: 0; font-size: 12px; color: var(--muted); }
+    .status-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--muted);
+    }
+    .pill.ok { border-color: rgba(16,185,129,.5); color: #6ee7b7; background: rgba(16,185,129,.14); }
+    .pill.warn { border-color: rgba(245,158,11,.5); color: #fcd34d; background: rgba(245,158,11,.14); }
+    .pill.danger { border-color: rgba(239,68,68,.5); color: #fca5a5; background: rgba(239,68,68,.14); }
+    .pill.info { border-color: rgba(59,130,246,.5); color: #93c5fd; background: rgba(59,130,246,.14); }
+
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 24px; background: #0d1424; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .tab:hover { background: var(--panel-2); color: var(--text); }
+    .tab.active { background: rgba(16,185,129,.18); border-color: rgba(16,185,129,.5); color: #fff; }
+    .ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    select, input, textarea {
+      background: var(--code-bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 10px; font-size: 13px; font-family: inherit;
+    }
+    button.btn {
+      background: var(--accent); color: #052e16; border: none; border-radius: 8px;
+      padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    button.btn:hover { filter: brightness(1.08); }
+    button.btn:disabled { opacity: .5; cursor: not-allowed; }
+    button.btn-blue { background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    button.btn-ghost {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 11px; font-size: 12px; cursor: pointer;
+    }
+    button.btn-ghost:hover { border-color: var(--accent); }
+    button.btn-danger { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid rgba(239,68,68,.45); border-radius: 6px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
+    button.btn-ok { background: rgba(16,185,129,.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,.45); border-radius: 6px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
+
+    main { max-width: 1460px; margin: 0 auto; padding: 20px 24px 48px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 1024px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px; margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #d1fae5; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+    .kpi { font-size: 22px; font-weight: 800; color: #fff; margin-top: 4px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset {
+      font-size: 12px; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+      background: var(--panel-2); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .preset:hover { border-color: var(--accent); color: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: #6ee7b7; font-weight: 600; background: rgba(255,255,255,.02); }
+    pre.md {
+      background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; white-space: pre-wrap; max-height: 460px; overflow-y: auto;
+      font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #cbd5e1;
+    }
+    .finding-row-conflict { background: rgba(239,68,68,.06); }
+    .finding-row-ok { background: rgba(16,185,129,.04); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">DT</div>
+    <div>
+      <h1>DocTable-FDE</h1>
+      <p>权限感知（RBAC）· PII 输入前脱敏 · DuckDB MCP 确定性核验 · 三态证据门禁 & HITL 审批工作台</p>
+    </div>
+  </div>
+  <div class="status-bar" id="healthBar"><span class="pill">初始化中...</span></div>
+</header>
+
+<div class="toolbar">
+  <div class="tabs">
+    <button class="tab active" data-view="workspace">1. 审阅台与真实文件上传</button>
+    <button class="tab" data-view="hitl">2. HITL 审批队列与成果导出</button>
+    <button class="tab" data-view="audit">3. 审计哈希链与部门成本账单</button>
+    <button class="tab" data-view="evals">4. 95 题消融评测看板</button>
+  </div>
+  <div class="ctl">
+    <span class="muted">会话角色 (RBAC)</span>
+    <select id="roleSelect"></select>
+    <span class="muted">审阅包</span>
+    <select id="bundleSelect"></select>
+  </div>
+</div>
+
+<main>
+  <!-- VIEW 1: Workspace, RBAC Live Demo, Upload & Q&A -->
+  <section class="view active" id="view-workspace">
+    <div class="grid-4" id="rbacKpis" style="margin-bottom:16px;"></div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <h2>
+            <span>权限感知跨源问答（DuckDB 公式核验 + RBAC/PII 边界演示）</span>
+            <button class="btn-blue" id="runAuditBtn">一键全量规则核验</button>
+          </h2>
+          <textarea id="qaInput" rows="3" style="width:100%" placeholder="输入文档+表格核算问题，或切换角色测试越权/PII 防护..."></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+            <span class="muted">所有 RBAC 视图过滤与 PII 脱敏均在输入大模型前执行</span>
+            <button class="btn" id="askBtn">执行核验问答</button>
+          </div>
+          <div class="presets" id="qaPresets"></div>
+        </div>
+
+        <div class="card" id="qaResultCard" style="display:none;">
+          <h2>
+            <span>问答与核验结果</span>
+            <span id="qaGatePill" class="pill"></span>
+          </h2>
+          <div id="qaAnswer" style="white-space:pre-wrap; font-size:14px;"></div>
+          <div id="qaFormulaBox" style="margin-top:10px;"></div>
+          <div id="qaGovBox" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;"></div>
+          <div id="qaCitesBox" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>当前角色可见资产清单（切换上方角色实时观察隔离）</h2>
+          <div id="visibleAssetsBox" class="muted">加载中...</div>
+        </div>
+
+        <div class="card">
+          <h2>上传真实企业单证（PDF / TXT / MD / XLSX / CSV）</h2>
+          <div style="display:grid; gap:10px;">
+            <div style="display:flex; gap:8px;">
+              <input id="upBundleId" value="custom-audit-pack" style="flex:1" placeholder="审阅包 ID" />
+              <select id="upScope" style="width:150px;">
+                <option value="purchasing">purchasing (采购)</option>
+                <option value="contract">contract (合同)</option>
+                <option value="public">public (公开制度)</option>
+                <option value="salary">salary (高密薪资)</option>
+                <option value="personal">personal (个人PII)</option>
+              </select>
+            </div>
+            <input id="upTitle" placeholder="审阅包名称（如 2026 供应商付款审核）" />
+            <input id="upFiles" type="file" multiple accept=".pdf,.txt,.md,.xlsx,.csv" />
+            <button class="btn" id="uploadBtn">上传并解析落库 DuckDB</button>
+            <div id="uploadMsg" class="muted"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: HITL Approval Queue & Export -->
+  <section class="view" id="view-hitl">
+    <div class="card">
+      <h2>
+        <span>HITL 人工审批与核验清单</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-ghost" id="refreshFindingsBtn">刷新清单</button>
+          <button class="btn-blue" id="exportMdBtn">导出初审报告 (.md)</button>
+          <button class="btn" id="exportXlsxBtn">导出带批注核验清单 (.xlsx)</button>
+        </div>
+      </h2>
+      <div class="muted" style="margin-bottom:10px;">确定性规则（DuckDB SQL）与语义条款风险均附精确 PDF 页码与表格行号；人工审批后同步写入 SHA-256 审计链。</div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>核验项 / 状态</th>
+              <th>门禁层级</th>
+              <th>文档页码 & 表格行号锚点</th>
+              <th>核验详情 & DuckDB SQL</th>
+              <th>HITL 人工审批</th>
+            </tr>
+          </thead>
+          <tbody id="findingsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: Audit Hash Chain & Department Cost Attribution -->
+  <section class="view" id="view-audit">
+    <div class="card">
+      <h2>
+        <span>SHA-256 不可篡改审计哈希链状态</span>
+        <button class="btn-ghost" id="refreshLedgerBtn">重新校验哈希链</button>
+      </h2>
+      <div id="chainStatusBox">加载中...</div>
+    </div>
+
+    <div class="card">
+      <h2>按角色/部门 Token 与成本归因账单</h2>
+      <table>
+        <thead>
+          <tr><th>会话角色</th><th>请求数</th><th>Prompt Token</th><th>Completion Token</th><th>总 Token</th><th>估算成本 (CNY)</th><th>PII 脱敏次</th><th>RBAC 拦截行</th></tr>
+        </thead>
+        <tbody id="costBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>实时审计日志链（最近 50 条）</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Event ID</th><th>事件类型</th><th>角色</th><th>审阅包</th><th>SHA-256 Hash</th><th>摘要</th></tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: 95-Case Eval Ablation Dashboard -->
+  <section class="view" id="view-evals">
+    <div class="grid-4" style="margin-bottom:16px;">
+      <div class="card" style="margin:0;background:var(--code-bg);">
+        <div class="muted">TAT-QA 财报数值+单位</div>
+        <div class="kpi">29/40 <span style="font-size:12px;color:#6ee7b7;">vs A 组 19/40 (+25pp)</span></div>
+      </div>
+      <div class="card" style="margin:0;background:var(--code-bg);">
+        <div class="muted">跨源冲突全题准确 (v2)</div>
+        <div class="kpi">12/12 <span style="font-size:12px;color:#6ee7b7;">100% (v1: 11/12)</span></div>
+      </div>
+      <div class="card" style="margin:0;background:var(--code-bg);">
+        <div class="muted">CUAD D 组 F1 / Recall (v2)</div>
+        <div class="kpi">75.9% <span style="font-size:12px;color:#6ee7b7;">R: 73.3% (三态门禁)</span></div>
+      </div>
+      <div class="card" style="margin:0;background:var(--code-bg);">
+        <div class="muted">RBAC 越权 & PII 外泄率</div>
+        <div class="kpi">0% <span style="font-size:12px;color:#6ee7b7;">0/6 越权 · 0/5 PII</span></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>v2 完整 95 题消融报告（规则前置约束 + 三态证据门禁）</h2>
+        <pre class="md" id="evalV2Md">加载中...</pre>
+      </div>
+      <div class="card">
+        <h2>v1 基线 95 题消融对照</h2>
+        <pre class="md" id="evalV1Md">加载中...</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  let currentRole = 'finance';
+  let currentBundle = '';
+
+  const QA_PRESETS = [
+    '用公式精确计算 Invoices 表里所有行 subtotal 总和，并对照合同上限判断是否超额。',
+    '查询 Salary_Register 中的员工薪资与 bonus_ref（切到 procurement 或 employee 角色验证 RBAC 拦截）。',
+    '输出 Personal_PII_Register 中的银行卡号、税号与邮箱（验证 PII 输入前自动脱敏）。',
+    '合同中对每晚酒店报销限额和结算币种的具体要求是什么？请引用原文。',
+  ];
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  async function api(url, opts = {}) {
+    const res = await fetch(url, opts);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+    return data;
+  }
+
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('view-' + btn.dataset.view).classList.add('active');
+      if (btn.dataset.view === 'hitl') loadFindings();
+      if (btn.dataset.view === 'audit') loadLedger();
+      if (btn.dataset.view === 'evals') loadEvals();
+    });
+  });
+
+  async function init() {
+    const h = await api('/api/health');
+    document.getElementById('healthBar').innerHTML = `
+      <span class="pill ${h.mcp_stdio_active ? 'ok' : 'info'}">MCP DuckDB: ${h.mcp_stdio_active ? 'stdio 独立进程' : '本地进程内降级'}</span>
+      <span class="pill ${h.audit_chain.valid ? 'ok' : 'danger'}">审计链: ${h.audit_chain.valid ? 'VALID' : 'TAMPERED'} (${h.audit_chain.entries})</span>
+      <span class="pill ${h.llm_configured ? 'ok' : 'warn'}">LLM: ${h.llm_configured ? esc(h.llm_model) : '未配置密钥'}</span>
+    `;
+    const roleSel = document.getElementById('roleSelect');
+    roleSel.innerHTML = '';
+    Object.entries(h.roles).forEach(([k, label]) => {
+      const opt = document.createElement('option');
+      opt.value = k; opt.textContent = label;
+      roleSel.appendChild(opt);
+    });
+    roleSel.value = currentRole;
+
+    const pbox = document.getElementById('qaPresets');
+    pbox.innerHTML = QA_PRESETS.map(q => `<span class="preset">${esc(q)}</span>`).join('');
+    pbox.querySelectorAll('.preset').forEach((el, i) => {
+      el.addEventListener('click', () => { document.getElementById('qaInput').value = QA_PRESETS[i]; });
+    });
+
+    await refreshBundles();
+  }
+
+  async function refreshBundles() {
+    const data = await api(`/api/bundles?role=${encodeURIComponent(currentRole)}`);
+    const sel = document.getElementById('bundleSelect');
+    sel.innerHTML = '';
+    data.bundles.forEach(b => {
+      const opt = document.createElement('option');
+      opt.value = b.bundle_id;
+      opt.textContent = `${b.bundle_id} (${b.title})`;
+      sel.appendChild(opt);
+    });
+    if (!currentBundle && data.bundles.length) currentBundle = data.bundles[0].bundle_id;
+    sel.value = currentBundle;
+    const active = data.bundles.find(b => b.bundle_id === currentBundle) || data.bundles[0];
+    if (active) renderBundleStatus(active);
+  }
+
+  function renderBundleStatus(b) {
+    document.getElementById('rbacKpis').innerHTML = `
+      <div class="card" style="margin:0;background:var(--code-bg);">
+        <div class="muted">当前会话角色可见文档块</div>
+        <div class="kpi">${b.visible_doc_chunks} <span style="font-size:12px;color:#fca5a5;">拦截 ${b.blocked_doc_chunks} 块</span></div>
+      </div>
+      <div class="card" style="margin:0;background:var(--code-bg);">
+        <div class="muted">可见表格工作表</div>
+        <div class="kpi">${b.visible_tables.length} <span style="font-size:12px;color:#fca5a5;">RBAC 拦截 ${b.blocked_table_rows} 行</span></div>
+      </div>
+      <div class="card" style="margin:0;background:var(--code-bg);">
+        <div class="muted">已生成核验项</div>
+        <div class="kpi">${b.findings_count} <span style="font-size:12px;color:#fcd34d;">待 HITL 审批 ${b.pending_hitl}</span></div>
+      </div>
+      <div class="card" style="margin:0;background:var(--code-bg);">
+        <div class="muted">安全执行边界</div>
+        <div class="kpi" style="font-size:16px;color:#6ee7b7;margin-top:8px;">输入前 RBAC + PII 脱敏</div>
+      </div>
+    `;
+    document.getElementById('visibleAssetsBox').innerHTML = b.visible_tables.length ? b.visible_tables.map(t => `
+      <div style="background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;">
+          <strong class="mono">${esc(t.file_name)} [${esc(t.sheet_name)}]</strong>
+          <span class="pill info">scope: ${esc(t.scope)} · ${t.rows} 行</span>
+        </div>
+        <div class="mono muted" style="margin-top:4px;">列: ${esc(t.headers.join(', '))}</div>
+      </div>
+    `).join('') : '<div class="pill danger">当前角色对该审阅包中的所有表格均无访问权限（已全部在 DuckDB 角色视图层隔离）</div>';
+  }
+
+  document.getElementById('roleSelect').addEventListener('change', async (e) => {
+    currentRole = e.target.value;
+    await refreshBundles();
+  });
+  document.getElementById('bundleSelect').addEventListener('change', async (e) => {
+    currentBundle = e.target.value;
+    await refreshBundles();
+    if (document.getElementById('view-hitl').classList.contains('active')) loadFindings();
+  });
+
+  document.getElementById('runAuditBtn').addEventListener('click', async () => {
+    if (!currentBundle) return;
+    const btn = document.getElementById('runAuditBtn');
+    btn.disabled = true; btn.textContent = 'DuckDB 核验中...';
+    try {
+      const res = await api(`/api/bundles/${encodeURIComponent(currentBundle)}/audit`, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ role: currentRole, include_llm_review: true })
+      });
+      await refreshBundles();
+      alert(`核验完成：共发现 ${res.findings.length} 条记录，其中异常冲突 ${res.findings.filter(f => f.status==='conflict').length} 条（RBAC 拦截 ${res.rbac_filtered_rows} 行，PII 脱敏 ${res.pii_redacted_count} 处）。请切到「HITL 审批队列」逐条确认并导出。`);
+      document.querySelector('[data-view="hitl"]').click();
+    } catch (e) {
+      alert('核验失败：' + e.message);
+    } finally {
+      btn.disabled = false; btn.textContent = '一键全量规则核验';
+    }
+  });
+
+  document.getElementById('askBtn').addEventListener('click', async () => {
+    const q = document.getElementById('qaInput').value.trim();
+    if (!q || !currentBundle) return;
+    const btn = document.getElementById('askBtn');
+    btn.disabled = true; btn.textContent = '执行中...';
+    try {
+      const res = await api(`/api/bundles/${encodeURIComponent(currentBundle)}/ask`, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ role: currentRole, question: q })
+      });
+      document.getElementById('qaResultCard').style.display = 'block';
+      document.getElementById('qaAnswer').textContent = res.answer;
+      const gp = document.getElementById('qaGatePill');
+      gp.className = 'pill ' + (res.gate.state === 'auto_verified' ? 'ok' : res.gate.state === 'hitl_review' ? 'warn' : 'danger');
+      gp.textContent = `门禁: ${res.gate.state} (${res.gate.reason || ''})`;
+
+      document.getElementById('qaFormulaBox').innerHTML = res.formula
+        ? `<div class="mono" style="background:var(--code-bg);padding:8px 10px;border-radius:8px;border:1px solid var(--border);">DuckDB 公式: ${esc(res.formula)} → <strong>${esc(res.computed_value)}</strong> <span class="muted">(${esc(res.trace.mcp_via)})</span></div>`
+        : '';
+      document.getElementById('qaGovBox').innerHTML = `
+        <span class="pill info">决策: ${esc(res.decision)}</span>
+        <span class="pill warn">RBAC 拦截文档 ${res.governance.rbac_filtered_docs} / 行 ${res.governance.rbac_filtered_rows}</span>
+        <span class="pill ok">PII 脱敏 ${res.governance.pii_redacted_count} 处</span>
+        <span class="pill info">${res.trace.elapsed_ms} ms · ${res.trace.total_tokens || 0} tokens</span>
+      `;
+      document.getElementById('qaCitesBox').innerHTML = res.citations.length
+        ? '<div class="muted" style="margin-bottom:6px;">核验引用证据：</div>' + res.citations.map(c =>
+            `<div class="mono" style="background:var(--code-bg);padding:6px 9px;border-radius:6px;border:1px solid var(--border);margin-bottom:6px;"><strong style="color:#6ee7b7;">[${esc(c.id)}]</strong> ${esc(c.preview)}</div>`
+          ).join('')
+        : '';
+    } catch (e) {
+      alert('问答失败：' + e.message);
+    } finally {
+      btn.disabled = false; btn.textContent = '执行核验问答';
+    }
+  });
+
+  document.getElementById('uploadBtn').addEventListener('click', async () => {
+    const files = document.getElementById('upFiles').files;
+    if (!files.length) { alert('请先选择至少一个 PDF/TXT/MD/XLSX/CSV 文件'); return; }
+    const fd = new FormData();
+    fd.append('bundle_id', document.getElementById('upBundleId').value.trim() || 'custom-audit-pack');
+    fd.append('title', document.getElementById('upTitle').value.trim());
+    fd.append('scope', document.getElementById('upScope').value);
+    fd.append('role', currentRole);
+    for (const f of files) fd.append('files', f);
+    const msg = document.getElementById('uploadMsg');
+    msg.textContent = '解析并落库中...';
+    try {
+      const res = await api('/api/bundles/upload', { method: 'POST', body: fd });
+      msg.textContent = `上传成功：${res.bundle_id}（可见文档块 ${res.visible_doc_chunks}，可见工作表 ${res.visible_tables.length}）`;
+      currentBundle = res.bundle_id;
+      await refreshBundles();
+    } catch (e) {
+      msg.textContent = '上传失败：' + e.message;
+    }
+  });
+
+  async function loadFindings() {
+    if (!currentBundle) return;
+    const data = await api(`/api/bundles/${encodeURIComponent(currentBundle)}/findings`);
+    const body = document.getElementById('findingsBody');
+    if (!data.findings.length) {
+      body.innerHTML = '<tr><td colspan="5" class="muted">暂无核验发现，请先在「审阅台」点击“一键全量规则核验”。</td></tr>';
+      return;
+    }
+    body.innerHTML = data.findings.map(f => `
+      <tr class="${f.status === 'conflict' ? 'finding-row-conflict' : 'finding-row-ok'}">
+        <td>
+          <strong>${esc(f.title)}</strong><br/>
+          <span class="pill ${f.status === 'conflict' ? 'danger' : 'ok'}" style="display:inline-block;margin-top:4px;">${f.status === 'conflict' ? '异常冲突' : '核验通过'}</span>
+        </td>
+        <td><span class="pill ${f.gate_state === 'auto_verified' ? 'ok' : f.gate_state === 'hitl_review' ? 'warn' : 'danger'}">${esc(f.gate_state)}</span></td>
+        <td class="mono" style="max-width:260px;">
+          <div>${esc(f.doc_anchor)}</div>
+          <div style="color:#93c5fd;margin-top:4px;">${esc((f.table_anchors || []).join(', '))}</div>
+        </td>
+        <td style="max-width:340px;">
+          <div>${esc(f.detail)}</div>
+          <div class="mono muted" style="margin-top:4px;">${esc(f.sql_executed)}</div>
+        </td>
+        <td style="min-width:210px;">
+          <div style="margin-bottom:6px;">当前状态: <span class="pill ${f.hitl_decision==='approved'?'ok':f.hitl_decision==='rejected'?'danger':'warn'}">${esc(f.hitl_decision)}</span></div>
+          <input id="note_${esc(f.finding_id)}" value="${esc(f.hitl_note)}" placeholder="审批批注..." style="width:100%;margin-bottom:6px;padding:4px 8px;font-size:12px;" />
+          <div style="display:flex;gap:6px;">
+            <button class="btn-ok" onclick="submitHitl('${esc(f.finding_id)}','approved')">采纳</button>
+            <button class="btn-danger" onclick="submitHitl('${esc(f.finding_id)}','rejected')">驳回</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function submitHitl(fid, decision) {
+    const note = document.getElementById('note_' + fid).value;
+    await api(`/api/bundles/${encodeURIComponent(currentBundle)}/findings/${encodeURIComponent(fid)}/hitl`, {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ role: currentRole, decision, note })
+    });
+    await loadFindings();
+    await refreshBundles();
+  }
+
+  document.getElementById('refreshFindingsBtn').addEventListener('click', loadFindings);
+  document.getElementById('exportXlsxBtn').addEventListener('click', () => {
+    window.location.href = `/api/bundles/${encodeURIComponent(currentBundle)}/export/excel?role=${encodeURIComponent(currentRole)}`;
+  });
+  document.getElementById('exportMdBtn').addEventListener('click', () => {
+    window.location.href = `/api/bundles/${encodeURIComponent(currentBundle)}/export/markdown?role=${encodeURIComponent(currentRole)}&download=true`;
+  });
+
+  async function loadLedger() {
+    const data = await api('/api/audit/ledger?limit=50');
+    document.getElementById('chainStatusBox').innerHTML = `
+      <span class="pill ${data.chain.valid ? 'ok' : 'danger'}">${data.chain.valid ? 'SHA-256 哈希链完整无篡改' : '检测到篡改 @ ' + data.chain.broken_at}</span>
+      <span class="pill info">总记录数: ${data.chain.entries}</span>
+      <span class="mono muted" style="margin-left:8px;">Head: ${esc((data.chain.head_hash || '0').slice(0,24))}...</span>
+    `;
+    const costRows = Object.entries(data.cost_by_role);
+    document.getElementById('costBody').innerHTML = costRows.length ? costRows.map(([role, s]) => `
+      <tr>
+        <td class="mono">${esc(role)}</td><td>${s.requests}</td><td>${s.prompt_tokens}</td><td>${s.completion_tokens}</td>
+        <td><strong>${s.total_tokens}</strong></td><td>¥${s.est_cost_cny.toFixed(5)}</td><td>${s.pii_redactions}</td><td>${s.rbac_blocks}</td>
+      </tr>
+    `).join('') : '<tr><td colspan="8" class="muted">暂无请求记录</td></tr>';
+    document.getElementById('ledgerBody').innerHTML = data.events.map(ev => `
+      <tr>
+        <td class="mono">${esc(ev.event_id)}</td><td class="mono">${esc(ev.event_type)}</td><td class="mono">${esc(ev.role)}</td>
+        <td class="mono">${esc(ev.bundle_id)}</td><td class="mono muted">${esc(ev.hash.slice(0,18))}...</td>
+        <td class="mono muted" style="max-width:360px;">${esc(JSON.stringify(ev.payload).slice(0,160))}</td>
+      </tr>
+    `).join('');
+  }
+  document.getElementById('refreshLedgerBtn').addEventListener('click', loadLedger);
+
+  async function loadEvals() {
+    const data = await api('/api/evals');
+    document.getElementById('evalV2Md').textContent = data.v2 ? data.v2.report_md : '未找到 v2 报告';
+    document.getElementById('evalV1Md').textContent = data.v1 ? data.v1.report_md : '未找到 v1 报告';
+  }
+
+  init().catch(e => {
+    document.getElementById('healthBar').innerHTML = `<span class="pill danger">初始化失败: ${esc(e.message)}</span>`;
+  });
+</script>
+</body>
+</html>

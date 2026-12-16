@@ -1,0 +1,442 @@
+[
+  {
+    "uid": "12a99674-3d7b-43b8-acce-98a83bd7c70e",
+    "context_id": "687d09ee-4aa8-402a-ae27-96ce063115a5",
+    "answer_from": "table",
+    "scale": "percent",
+    "duckdb_value": 0.2323303009097271,
+    "expected": 23.23,
+    "matching_conventions": [
+      "fraction_x_100"
+    ]
+  },
+  {
+    "uid": "699b2f87-84df-49a3-a9a1-41e26eed0577",
+    "context_id": "07157d5d-3285-45d0-9f62-26aa4108e35f",
+    "answer_from": "table",
+    "scale": "",
+    "duckdb_value": 39.333333333333336,
+    "expected": 39.33,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "9f7000b0-e7b7-48b2-bcc6-8f77209894f2",
+    "context_id": "93f11a3d-ce9f-4b07-8d9e-0b876b2cbc30",
+    "answer_from": "table",
+    "scale": "",
+    "duckdb_value": 0.7828339337338878,
+    "expected": 0.78,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "bd2d81eb-46fc-4e62-908d-aebfccf46246",
+    "context_id": "386352cf-f7e3-4148-920c-63bc57cf156b",
+    "answer_from": "table",
+    "scale": "thousand",
+    "duckdb_value": 62740.0,
+    "expected": 62740.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "4dc88328-739b-43e5-a61d-8492ec4552a6",
+    "context_id": "1f631856-89ba-471a-b65d-86801ec07401",
+    "answer_from": "table",
+    "scale": "",
+    "duckdb_value": 2161.0,
+    "expected": 2161.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "6315382f-6dba-46d9-adc5-08a0ad6efb7a",
+    "context_id": "fe20d447-868a-42f1-8073-843cb3a1e3e8",
+    "answer_from": "table",
+    "scale": "million",
+    "duckdb_value": 80.0,
+    "expected": 80.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "4d259081-6da6-44bd-8830-e4de0031744c",
+    "context_id": "6bf238a5-0a3e-492d-91f8-7f62d3b37fba",
+    "answer_from": "table",
+    "scale": "million",
+    "duckdb_value": 121.5,
+    "expected": 121.5,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "153f3925-277e-4fe8-8edc-50a5089420ea",
+    "context_id": "f50c6b84-25c9-418a-aba1-6cd025b904e3",
+    "answer_from": "table",
+    "scale": "percent",
+    "duckdb_value": 0.35384615384615387,
+    "expected": 35.38,
+    "matching_conventions": [
+      "fraction_x_100"
+    ]
+  },
+  {
+    "uid": "a58cbfcf-2568-4bd6-ae26-b64656f22dcf",
+    "context_id": "875fa4bd-a56d-4f03-bd52-4ecddf547686",
+    "answer_from": "table",
+    "scale": "percent",
+    "duckdb_value": -0.7430686601829003,
+    "expected": -74.31,
+    "matching_conventions": [
+      "fraction_x_100"
+    ]
+  },
+  {
+    "uid": "078e34fa-b33a-43fe-afd3-d39b4cbd6a6b",
+    "context_id": "a190aaec-d9e9-4555-a64b-e833f1db0843",
+    "answer_from": "table",
+    "scale": "percent",
+    "duckdb_value": -10.899999999999999,
+    "expected": -10.9,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "1504af2b-2364-4a59-8883-634a4ef67a34",
+    "context_id": "5677fbce-7bb4-4f39-be85-a9ce618698c6",
+    "answer_from": "table",
+    "scale": "million",
+    "duckdb_value": 12312.0,
+    "expected": 12312.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "55a6f613-38bc-4bf6-b53a-bf2ef01c6ed2",
+    "context_id": "9b0abd12-8d9e-48ba-9ac2-baacfa92e7eb",
+    "answer_from": "table",
+    "scale": "thousand",
+    "duckdb_value": 279371.0,
+    "expected": 279371.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "d1e84439-5663-4c28-9d59-3854a0104409",
+    "context_id": "1b94b114-fcbe-480d-933c-c35d4d004249",
+    "answer_from": "table",
+    "scale": "percent",
+    "duckdb_value": -0.21922428330522767,
+    "expected": -21.92,
+    "matching_conventions": [
+      "fraction_x_100"
+    ]
+  },
+  {
+    "uid": "c8ed0bf6-60c5-41e2-97e3-5ece54a1349b",
+    "context_id": "7a9fdd23-2adc-4cf5-8761-5c7fbec53e6e",
+    "answer_from": "table",
+    "scale": "",
+    "duckdb_value": 39224.0,
+    "expected": 39224.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "33fd26df-9da7-489c-96e6-bd43a8b79d89",
+    "context_id": "88f5faa2-dd5b-48bb-8b53-8edd6714f894",
+    "answer_from": "table",
+    "scale": "",
+    "duckdb_value": 12381521.0,
+    "expected": 12381521.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "f1d5753b-05a9-4752-b03a-493e97804fb7",
+    "context_id": "65264b50-696b-4a33-ab5b-16210448870f",
+    "answer_from": "table",
+    "scale": "thousand",
+    "duckdb_value": 310566.5,
+    "expected": 310566.5,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "3a467fa9-64d9-4214-9f5e-0e7a101efd57",
+    "context_id": "e8877535-8ade-4ba3-aae2-cd4db2b5c59c",
+    "answer_from": "table",
+    "scale": "",
+    "duckdb_value": 0.8669883692155407,
+    "expected": 0.87,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "66e5cc1b-5eea-45d7-acff-5eeef83184e1",
+    "context_id": "31e184c6-4ede-4ff4-b0b6-389be6438c42",
+    "answer_from": "table",
+    "scale": "million",
+    "duckdb_value": 3.5,
+    "expected": 3.5,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "edfd8e56-88a7-402a-bd78-b867bf509fa8",
+    "context_id": "a10e0909-77e4-40ba-bc71-94413b04e8ac",
+    "answer_from": "table",
+    "scale": "percent",
+    "duckdb_value": -0.21521739130434783,
+    "expected": -21.52,
+    "matching_conventions": [
+      "fraction_x_100"
+    ]
+  },
+  {
+    "uid": "bed1fce2-69cb-4d1e-a34a-01950a1770bd",
+    "context_id": "f8ac9ddd-9872-4681-902d-a0ee7c0ee83a",
+    "answer_from": "table",
+    "scale": "percent",
+    "duckdb_value": 0.2681761528874117,
+    "expected": 26.82,
+    "matching_conventions": [
+      "fraction_x_100"
+    ]
+  },
+  {
+    "uid": "cb5ed53a-4e11-45ef-957a-842bb5bd7a8b",
+    "context_id": "41abd239-2074-4945-ade8-5cf7bce26b48",
+    "answer_from": "table-text",
+    "scale": "percent",
+    "duckdb_value": 45.0,
+    "expected": 45.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "fd61e6b3-4f2a-4516-81ba-06129ad43533",
+    "context_id": "61b146df-6618-4273-bfa1-7462abfb809a",
+    "answer_from": "table-text",
+    "scale": "thousand",
+    "duckdb_value": -340.0,
+    "expected": -340.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "b39edf5b-35db-4010-a4d0-90abe617dc89",
+    "context_id": "d8d5f6c9-b21f-45dc-9cd2-acd8450d46ed",
+    "answer_from": "table-text",
+    "scale": "thousand",
+    "duckdb_value": 7642.5,
+    "expected": 7642.5,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "219f3e23-c2b0-4607-9573-6af0eea1fb33",
+    "context_id": "41abd239-2074-4945-ade8-5cf7bce26b48",
+    "answer_from": "table-text",
+    "scale": "percent",
+    "duckdb_value": 22.5,
+    "expected": 22.5,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "0914b0c3-0f42-480f-a2d3-3368f48eaba6",
+    "context_id": "fa0d7378-4217-44f1-bfb0-38688f03bdf3",
+    "answer_from": "table-text",
+    "scale": "percent",
+    "duckdb_value": -0.05298723404255322,
+    "expected": -5.3,
+    "matching_conventions": [
+      "fraction_x_100"
+    ]
+  },
+  {
+    "uid": "64b062c4-0954-42f0-a8e4-dc3edca86413",
+    "context_id": "467f55db-152c-4219-97c6-5765f1ead0d9",
+    "answer_from": "table-text",
+    "scale": "thousand",
+    "duckdb_value": 1261.0,
+    "expected": 1261.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "7913db38-8477-42e8-a477-c89010e42912",
+    "context_id": "4670cbd8-9d09-4f10-86dd-1a9ba54e2d8a",
+    "answer_from": "table-text",
+    "scale": "percent",
+    "duckdb_value": 0.05217920129738496,
+    "expected": 5.22,
+    "matching_conventions": [
+      "fraction_x_100"
+    ]
+  },
+  {
+    "uid": "58c7bc4d-e54b-4e0b-8dc4-9b9913e199fa",
+    "context_id": "b42dd0bb-f4fd-4a6a-b379-2faa5113ffa8",
+    "answer_from": "table-text",
+    "scale": "percent",
+    "duckdb_value": 46.5,
+    "expected": 46.5,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "2183fd41-aa7b-4eff-81b0-427d0bbe52e9",
+    "context_id": "e598e43e-f2b3-4d9f-8de1-78ddead7f85b",
+    "answer_from": "table-text",
+    "scale": "thousand",
+    "duckdb_value": 670.0,
+    "expected": 670.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "15717c51-124b-4062-b9ae-6674d19bb924",
+    "context_id": "8edfdb1c-3d22-496f-b6ba-f3ea45cf6151",
+    "answer_from": "table-text",
+    "scale": "percent",
+    "duckdb_value": 0.1467646821643112,
+    "expected": 14.68,
+    "matching_conventions": [
+      "fraction_x_100"
+    ]
+  },
+  {
+    "uid": "b4884040-a0bc-428a-9a1c-6346acb6dc3c",
+    "context_id": "54c494f7-d731-49bf-b9cd-d494aea72e34",
+    "answer_from": "table-text",
+    "scale": "million",
+    "duckdb_value": 309.0,
+    "expected": 309.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "a0052d66-aa9c-47af-936c-07cd16f817ee",
+    "context_id": "56506759-74a2-4c23-bb16-263af3227c1c",
+    "answer_from": "table-text",
+    "scale": "percent",
+    "duckdb_value": 0.04065040650406504,
+    "expected": 4.07,
+    "matching_conventions": [
+      "fraction_x_100"
+    ]
+  },
+  {
+    "uid": "56d8d92f-a555-4a26-a2ec-3dc9ad9795eb",
+    "context_id": "fdc2dbb8-0066-473e-95c1-43eb17223093",
+    "answer_from": "table-text",
+    "scale": "million",
+    "duckdb_value": 318.0,
+    "expected": 318.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "34e5dd15-1823-420d-b400-d87573670fab",
+    "context_id": "61b146df-6618-4273-bfa1-7462abfb809a",
+    "answer_from": "table-text",
+    "scale": "thousand",
+    "duckdb_value": 103493.33333333333,
+    "expected": 103493.33,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "09f203b1-e7f7-4b25-941b-cfca3a5488e8",
+    "context_id": "82dca6c3-9259-4be6-9c9f-fc74aa6c81f7",
+    "answer_from": "table-text",
+    "scale": "thousand",
+    "duckdb_value": 188779.0,
+    "expected": 188779.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "48e5f6f9-a340-43e8-962d-f35ae0712b05",
+    "context_id": "9afaa852-4103-4782-9109-34104931dbc1",
+    "answer_from": "table-text",
+    "scale": "thousand",
+    "duckdb_value": -181.0,
+    "expected": -181.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "f1ac3fd9-77f7-4f7d-91fb-190c02e1f905",
+    "context_id": "c6df9f0a-4811-48ab-a453-0cb6a7baa35c",
+    "answer_from": "table-text",
+    "scale": "thousand",
+    "duckdb_value": 55307.333333333336,
+    "expected": 55307.33,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "e25992fd-1fe4-44cb-a8d7-5c023a8ca5c8",
+    "context_id": "cca95e4f-c7f7-4ded-92e0-3371290f1374",
+    "answer_from": "table-text",
+    "scale": "thousand",
+    "duckdb_value": -153.0,
+    "expected": -153.0,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "028bf685-261d-420f-a080-1a9b62147d53",
+    "context_id": "d58cd518-2123-4c6b-ab97-dc7b0a1896a2",
+    "answer_from": "table-text",
+    "scale": "thousand",
+    "duckdb_value": 203.66666666666666,
+    "expected": 203.67,
+    "matching_conventions": [
+      "as_written"
+    ]
+  },
+  {
+    "uid": "8c0bb13b-4ba4-4349-a697-dd2ab11723f8",
+    "context_id": "65cffa0c-2ccc-455d-bc8c-5847bb4866e0",
+    "answer_from": "table-text",
+    "scale": "percent",
+    "duckdb_value": -0.5,
+    "expected": -0.5,
+    "matching_conventions": [
+      "as_written"
+    ]
+  }
+]

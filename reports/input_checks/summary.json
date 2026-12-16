@@ -1,0 +1,18 @@
+{
+  "tatqa": {
+    "method": "replay published formulas only; no model inference",
+    "sample_size": 40,
+    "matched": 40,
+    "by_source": {
+      "table": 20,
+      "table-text": 20
+    }
+  },
+  "cuad": {
+    "test_contracts": 102,
+    "sample_questions": 30,
+    "positive": 15,
+    "exact_spans": 34,
+    "total_spans": 34
+  }
+}

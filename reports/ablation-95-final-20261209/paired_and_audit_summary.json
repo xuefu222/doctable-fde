@@ -1,0 +1,27 @@
+{
+  "tatqa_b_to_c": {
+    "n": 40,
+    "improved": 13,
+    "regressed": 3,
+    "exact_mcnemar_p": 0.021270751953125
+  },
+  "completed_tasks": 380,
+  "totals_tokens": 435572,
+  "audit_records": 380,
+  "cross_source_failures": [
+    {
+      "group": "C",
+      "id": "X05-1",
+      "selected_rule": "cap",
+      "gold": true,
+      "prediction": false
+    },
+    {
+      "group": "D",
+      "id": "X05-1",
+      "selected_rule": "cap",
+      "gold": true,
+      "prediction": false
+    }
+  ]
+}
